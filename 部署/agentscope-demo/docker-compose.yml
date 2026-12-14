@@ -1,0 +1,90 @@
+name: agentscope-demo
+
+# 默认只部署应用前后端。MySQL、Redis、Milvus、RustFS 使用宿主机已有服务。
+# Docker Desktop 原生支持 host.docker.internal；Linux 通过下方 host-gateway 映射支持。
+x-backend-env: &backend-env
+  TZ: Asia/Shanghai
+  SERVER_PORT: "9090"
+  JAVA_OPTS: "${JAVA_OPTS:--Xms512m -Xmx2g -Dfile.encoding=UTF-8}"
+
+  MYSQL_HOST: ${MYSQL_HOST:-host.docker.internal}
+  MYSQL_PORT: ${MYSQL_PORT:-3306}
+  MYSQL_DB: ${MYSQL_DATABASE:-agentscope_demo}
+  MYSQL_USERNAME: ${MYSQL_USERNAME:-root}
+  MYSQL_PASSWORD: ${MYSQL_PASSWORD:-123456}
+
+  REDIS_HOST: ${REDIS_HOST:-host.docker.internal}
+  REDIS_PORT: ${REDIS_PORT:-6379}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+  REDIS_DATABASE: ${REDIS_DATABASE:-0}
+
+  MILVUS_HOST: ${MILVUS_HOST:-host.docker.internal}
+  MILVUS_PORT: ${MILVUS_PORT:-19530}
+  MILVUS_DATABASE: ${MILVUS_DATABASE:-agentscope_knowledge}
+  MILVUS_COLLECTION: ${MILVUS_COLLECTION:-agentscope_knowledge}
+  MILVUS_DIMENSION: ${MILVUS_DIMENSION:-0}
+
+  # 当前后端用同一地址访问 RustFS 并生成浏览器签名 URL。
+  # 因此该地址必须同时能被容器和浏览器访问，推荐使用固定域名；不要改成仅容器可解析的名称。
+  RUSTFS_ENDPOINT: ${RUSTFS_ENDPOINT:-http://192.168.3.41:9006}
+  RUSTFS_REGION: us-east-1
+  RUSTFS_BUCKET: ${RUSTFS_BUCKET:-agentscope-avatar}
+  RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+  RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-rustfsadmin}
+
+  LLM_BASE_URL: ${LLM_BASE_URL:-https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1}
+  LLM_MODEL_NAME: ${LLM_MODEL_NAME:-qwen3.8-max}
+  LLM_API_KEY: ${LLM_API_KEY:-replace-with-your-api-key}
+
+  PAG_CONVERTOR: /opt/pag/PAGConvertor
+  MINERU_ENABLED: ${MINERU_ENABLED:-false}
+  MINERU_COMMAND: /usr/local/bin/mineru
+  MINERU_VLM_URL: ${MINERU_VLM_URL:-http://host.docker.internal:1234/v1}
+  TTS_MACOS_FALLBACK: ${TTS_MACOS_FALLBACK:-false}
+  TTS_AUDIO_DIR: /data/data/tts
+  KB_STORAGE_DIR: /data/data/kb-files
+  AGENTSCOPE_WORKSPACE: /data/.agentscope/workspace
+
+services:
+  back-service:
+    build:
+      context: ./back-service
+      args:
+        # 直接复用已构建的 PAG 镜像，只复制 /opt/pag。
+        PAG_IMAGE: ${PAG_IMAGE:-aitgs-pag:1.0}
+    image: agentscope-demo-backend:latest
+    container_name: agentscope-back-service
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+    ports:
+      - "${BACKEND_HOST_PORT:-9090}:9090"
+    volumes:
+      - agent-workspace:/data/.agentscope/workspace
+      - knowledge-files:/data/data/kb-files
+      - tts-audio:/data/data/tts
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9090/api/apps >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+
+  views:
+    build:
+      context: ./views
+    image: agentscope-demo-web:latest
+    container_name: agentscope-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_HOST_PORT:-8080}:80"
+    depends_on:
+      back-service:
+        condition: service_healthy
+
+volumes:
+  agent-workspace:
+  knowledge-files:
+  tts-audio:

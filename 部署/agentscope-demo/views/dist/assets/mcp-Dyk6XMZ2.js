@@ -1,0 +1,1 @@
+import{h as p}from"./request-DHaS6_pb.js";const s={list:()=>p.get("/mcp"),options:()=>p.get("/mcp/options"),create:t=>p.post("/mcp",t),update:(t,e)=>p.put(`/mcp/${t}`,e),remove:t=>p.del(`/mcp/${t}`),setEnabled:(t,e)=>p.post(`/mcp/${t}/enabled?enabled=${e}`),test:t=>p.post(`/mcp/${t}/test`),tools:t=>p.get(`/mcp/${t}/tools`)};export{s as m};

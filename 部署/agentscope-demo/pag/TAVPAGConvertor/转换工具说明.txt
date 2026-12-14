@@ -1,0 +1,13 @@
+使用说明:
+1.该工具只能在linux-x64端使用。
+2.将所有需要转换的资源放入input文件夹内，目前支持视频/gif/图片序列帧和Lottie的json。注：图片序列帧是以文件夹为单位进行转换的，其余资源不要新建文件夹。Lottie目前不支持Marker
+3.打开终端,cd到当前文件夹
+4.执行./convert.sh (如果需要转换图片序列帧则添加参数 ./convert.sh 图片序列帧帧率.etc. ./convert.sh 25)
+5.转换完成后，在input文件夹内可以看到转换后的同名.pag文件
+6.同一素材多次转换得到的.pag字节不一定相同（帧数/帧率/画质一致，仅压缩后的字节分布不同，
+  这是视频编码多线程的既有行为）。如需字节可复现的产物，可直接调用可执行文件并加上
+  --deterministic 参数，例如:
+    ./PAGConvertor input/xxx.gif --deterministic
+    ./PAGConvertor input/序列帧目录 25 --deterministic
+  代价是转换耗时约为默认的1.9倍、产物约大7%；不加该参数时行为与以往完全一致。
+如有问题，请提issue

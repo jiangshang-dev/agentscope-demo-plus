@@ -1,0 +1,5 @@
+*.tar.gz
+.DS_Store
+**/.DS_Store
+TAVPAGConvertor/input
+TAVPAGConvertor/H264EncoderTools/source

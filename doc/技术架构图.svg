@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <rect width="1180" height="720" fill="#ffffff"/>
+
+  <!-- ================= 表现层 ================= -->
+  <rect x="40" y="30" width="1100" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="48" y="40" width="140" height="66" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="118" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#3730a3">表现层</text>
+  <text x="118" y="88" text-anchor="middle" font-size="10" fill="#4f46e5">Vue 3 · Element Plus</text>
+
+  <rect x="210" y="42" width="140" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="280" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">对话</text>
+  <text x="280" y="88" text-anchor="middle" font-size="11" fill="#64748b">ChatView</text>
+
+  <rect x="364" y="42" width="140" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="434" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">工作流对话</text>
+  <text x="434" y="88" text-anchor="middle" font-size="11" fill="#64748b">WorkflowChatView</text>
+
+  <rect x="518" y="42" width="140" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="588" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">知识库</text>
+  <text x="588" y="88" text-anchor="middle" font-size="11" fill="#64748b">KnowledgeView</text>
+
+  <rect x="672" y="42" width="140" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="742" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">工作流画布</text>
+  <text x="742" y="88" text-anchor="middle" font-size="11" fill="#64748b">WorkflowView</text>
+
+  <rect x="826" y="42" width="140" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="896" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">模型 · MCP</text>
+  <text x="896" y="88" text-anchor="middle" font-size="11" fill="#64748b">Models / McpView</text>
+
+  <rect x="980" y="42" width="140" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1050" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">数字人</text>
+  <text x="1050" y="88" text-anchor="middle" font-size="11" fill="#64748b">AvatarView · libpag</text>
+
+  <line x1="665" y1="118" x2="665" y2="139" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="676" y="134" font-size="11" fill="#64748b">HTTP / SSE</text>
+
+  <!-- ================= 接入层 ================= -->
+  <rect x="40" y="144" width="1100" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="48" y="154" width="140" height="66" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="118" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#3730a3">接入层</text>
+  <text x="118" y="202" text-anchor="middle" font-size="10" fill="#4f46e5">Spring Boot 4 · 9090</text>
+
+  <rect x="210" y="156" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="315" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">REST 控制器</text>
+  <text x="315" y="202" text-anchor="middle" font-size="11" fill="#64748b">/api/* 统一返回体</text>
+
+  <rect x="443" y="156" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="548" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">SSE 流式输出</text>
+  <text x="548" y="202" text-anchor="middle" font-size="11" fill="#64748b">Flux ServerSentEvent</text>
+
+  <rect x="676" y="156" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="781" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">全局异常 · CORS</text>
+  <text x="781" y="202" text-anchor="middle" font-size="11" fill="#64748b">GlobalExceptionHandler</text>
+
+  <rect x="909" y="156" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1014" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">静态资源托管</text>
+  <text x="1014" y="202" text-anchor="middle" font-size="11" fill="#64748b">前端构建产物</text>
+
+  <line x1="665" y1="232" x2="665" y2="253" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="676" y="248" font-size="11" fill="#64748b">调用</text>
+
+  <!-- ================= 智能体编排层 ================= -->
+  <rect x="40" y="258" width="1100" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="48" y="268" width="140" height="66" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="118" y="296" text-anchor="middle" font-size="14" font-weight="600" fill="#3730a3">智能体编排</text>
+  <text x="118" y="316" text-anchor="middle" font-size="10" fill="#4f46e5">AgentScope 2.0</text>
+
+  <rect x="210" y="270" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="295" y="296" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">HarnessAgent</text>
+  <text x="295" y="316" text-anchor="middle" font-size="11" fill="#64748b">提示词 · 工具注册</text>
+
+  <rect x="395" y="270" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="480" y="296" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">意图路由</text>
+  <text x="480" y="316" text-anchor="middle" font-size="11" fill="#64748b">IntentRouter</text>
+
+  <rect x="580" y="270" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="665" y="296" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">双轨记忆</text>
+  <text x="665" y="316" text-anchor="middle" font-size="11" fill="#64748b">Redis 会话状态</text>
+
+  <rect x="765" y="270" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="850" y="296" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">对话压缩</text>
+  <text x="850" y="316" text-anchor="middle" font-size="11" fill="#64748b">Compaction</text>
+
+  <rect x="950" y="270" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1035" y="296" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">子 Agent</text>
+  <text x="1035" y="316" text-anchor="middle" font-size="11" fill="#64748b">任务委派</text>
+
+  <line x1="665" y1="346" x2="665" y2="367" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="676" y="362" font-size="11" fill="#64748b">委派</text>
+
+  <!-- ================= 能力层 ================= -->
+  <rect x="40" y="372" width="1100" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="48" y="382" width="140" height="66" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="118" y="410" text-anchor="middle" font-size="14" font-weight="600" fill="#3730a3">能力层</text>
+  <text x="118" y="430" text-anchor="middle" font-size="10" fill="#4f46e5">业务功能模块</text>
+
+  <rect x="210" y="384" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="295" y="410" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">RAG 知识库</text>
+  <text x="295" y="430" text-anchor="middle" font-size="11" fill="#64748b">解析 · 分块 · 检索</text>
+
+  <rect x="395" y="384" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">工作流引擎</text>
+  <text x="480" y="430" text-anchor="middle" font-size="11" fill="#64748b">WorkflowEngine</text>
+
+  <rect x="580" y="384" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="665" y="410" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">MCP 工具接入</text>
+  <text x="665" y="430" text-anchor="middle" font-size="11" fill="#64748b">动态注册工具</text>
+
+  <rect x="765" y="384" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="850" y="410" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">内置工具</text>
+  <text x="850" y="430" text-anchor="middle" font-size="11" fill="#64748b">天气 · 本地文件</text>
+
+  <rect x="950" y="384" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1035" y="410" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">数字人打包</text>
+  <text x="1035" y="430" text-anchor="middle" font-size="11" fill="#64748b">PAGConvertor</text>
+
+  <line x1="665" y1="460" x2="665" y2="481" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="676" y="476" font-size="11" fill="#64748b">请求模型</text>
+
+  <!-- ================= 模型服务层 ================= -->
+  <rect x="40" y="486" width="1100" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="48" y="496" width="140" height="66" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="118" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="#3730a3">模型服务</text>
+  <text x="118" y="544" text-anchor="middle" font-size="10" fill="#4f46e5">OpenAI 兼容</text>
+
+  <rect x="210" y="498" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="315" y="524" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Chat 模型</text>
+  <text x="315" y="544" text-anchor="middle" font-size="11" fill="#64748b">对话生成 · 流式输出</text>
+
+  <rect x="443" y="498" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="548" y="524" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Embedding 模型</text>
+  <text x="548" y="544" text-anchor="middle" font-size="11" fill="#64748b">分块与问题向量化</text>
+
+  <rect x="676" y="498" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="781" y="524" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">TTS 模型</text>
+  <text x="781" y="544" text-anchor="middle" font-size="11" fill="#64748b">语音合成 · say 兜底</text>
+
+  <rect x="909" y="498" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1014" y="524" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">MinerU VLM</text>
+  <text x="1014" y="544" text-anchor="middle" font-size="11" fill="#64748b">扫描件版面解析</text>
+
+  <line x1="665" y1="574" x2="665" y2="595" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="676" y="590" font-size="11" fill="#64748b">持久化</text>
+
+  <!-- ================= 数据层 ================= -->
+  <rect x="40" y="600" width="1100" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="48" y="610" width="140" height="66" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="118" y="638" text-anchor="middle" font-size="14" font-weight="600" fill="#3730a3">数据层</text>
+  <text x="118" y="658" text-anchor="middle" font-size="10" fill="#4f46e5">持久化存储</text>
+
+  <rect x="210" y="612" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="295" y="638" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">MySQL 8</text>
+  <text x="295" y="658" text-anchor="middle" font-size="11" fill="#64748b">知识库 · 工作流 · 配置</text>
+
+  <rect x="395" y="612" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="480" y="638" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Redis</text>
+  <text x="480" y="658" text-anchor="middle" font-size="11" fill="#64748b">会话与记忆</text>
+
+  <rect x="580" y="612" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="665" y="638" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Milvus 2.3</text>
+  <text x="665" y="658" text-anchor="middle" font-size="11" fill="#64748b">向量 + 分块正文</text>
+
+  <rect x="765" y="612" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="850" y="638" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">RustFS / S3</text>
+  <text x="850" y="658" text-anchor="middle" font-size="11" fill="#64748b">数字人资源包</text>
+
+  <rect x="950" y="612" width="170" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1035" y="638" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">本地文件</text>
+  <text x="1035" y="658" text-anchor="middle" font-size="11" fill="#64748b">原件 · 音频</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+</svg>

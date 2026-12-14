@@ -1,0 +1,123 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: agentscope-demo
+  # 加载意图路由与多 MCP 清单
+  config:
+    import: optional:classpath:application-ai.yml
+  # MySQL 8：知识库 / 工作流 / 模型配置的存储（createDatabaseIfNotExist 首次连接自动建库）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:agentscope_demo}?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true&rewriteBatchedStatements=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+  # 启动时执行建表脚本（CREATE TABLE IF NOT EXISTS，可重复执行）
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema-mysql.sql
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 220MB
+
+# AgentScope 2.0 HarnessAgent 配置
+agentscope:
+  demo:
+    # 本地 vLLM / OpenAI 兼容推理服务
+    llm:
+      base-url: ${LLM_BASE_URL:https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1}
+      model-name: ${LLM_MODEL_NAME:qwen3.8-max}
+      api-key: ${LLM_API_KEY:your}
+      stream: true
+    agent-name: assistant
+    sys-prompt: |
+      你是一个友好、专业的 AI 助手。
+      你能记住用户在对话中分享的信息，并在后续轮次中自然引用。
+      回答简洁清晰，使用中文。
+      普通知识问答、概念解释、翻译、写作等直接作答，不要调用本地文件、记忆检索或写文件工具，也不要主动生成本地文档。
+      只有用户明确要求查询天气、车票、企业工商、联网搜索等信息时，才调用当前已激活的 MCP 工具。
+      只有用户明确要求查看、创建或修改本地文件时，才使用文件工具；处理本地文件时严格遵守消息中的「当前工作根」。
+      沙箱模式只改 workspace/docs；完全/受限访问改用户选定的操作目录（可列出目录内全部文件并创建、改写）。
+      每次写文件或建目录后，必须明确告诉用户打开该文件夹查看结果。
+    workspace: ${AGENTSCOPE_WORKSPACE:./.agentscope/workspace}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      key-prefix: ${REDIS_KEY_PREFIX:agentscope-demo:session:}
+    memory:
+      # 【双轨存储】
+      # - agent_state：可被 compaction 压缩（给 LLM 续聊省 token）
+      # - display_history：只追加不压缩（页面回显永远读这份，见 ChatService）
+      compaction-enabled: ${COMPACTION_ENABLED:true}
+      compaction-trigger-messages: ${COMPACTION_TRIGGER_MESSAGES:10}
+      compaction-keep-messages: ${COMPACTION_KEEP_MESSAGES:5}
+
+  # ===== 知识库配置 =====
+  knowledge:
+    # 上传的原件存放目录
+    storage-dir: ${KB_STORAGE_DIR:./data/kb-files}
+    # Milvus 保存知识库分块正文与向量；MySQL 仅保存正文与索引状态，Redis 仍只用于 Agent 会话
+    milvus:
+      host: ${MILVUS_HOST:127.0.0.1}
+      port: ${MILVUS_PORT:19530}
+      # Milvus 数据库，不存在时启动后自动创建
+      database: ${MILVUS_DATABASE:agentscope_knowledge}
+      collection: ${MILVUS_COLLECTION:agentscope_knowledge}
+      # 0 表示按第一次写入的真实向量维度自动创建；已有集合会校验维度一致
+      dimension: ${MILVUS_DIMENSION:0}
+    # 默认分块长度 / 重叠（每个知识库可单独覆盖）
+    chunk-size: ${KB_CHUNK_SIZE:600}
+    chunk-overlap: ${KB_CHUNK_OVERLAP:100}
+    # MinerU 解析器（扫描件 / 复杂版式 PDF）
+    mineru:
+      enabled: ${MINERU_ENABLED:true}
+      command: ${MINERU_COMMAND:/Users/xiaobai/.mineru/bin/mineru}
+      tier: ${MINERU_TIER:basic}
+      server-url: ${MINERU_VLM_URL:http://localhost:1234/v1}
+      model: ${MINERU_VLM_MODEL:mineru2.5-pro-2605-1.2b}
+      timeout-seconds: ${MINERU_TIMEOUT:600}
+
+  # ===== 工作流配置 =====
+  workflow:
+    # TTS 生成的语音文件目录（通过 /api/tts/audio/** 访问）
+    audio-dir: ${TTS_AUDIO_DIR:./data/tts}
+    # 没有可用 TTS 模型时，是否用 macOS 自带 say 命令兜底生成
+    macos-say-fallback: ${TTS_MACOS_FALLBACK:true}
+
+# MyBatis-Plus：实体与表字段下划线自动映射，主键自增
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# 数字人打包与 RustFS 对象存储
+avatar:
+  # 本地 Docker 示例：API 9006:9000，控制台 9005:9001；生产环境必须通过环境变量覆盖密钥
+  rustfs:
+    endpoint: ${RUSTFS_ENDPOINT:http://localhost:9006}
+    region: ${RUSTFS_REGION:us-east-1}
+    bucket: ${RUSTFS_BUCKET:agentscope-avatar}
+    access-key: ${RUSTFS_ACCESS_KEY:rustfsadmin}
+    secret-key: ${RUSTFS_SECRET_KEY:rustfsadmin}
+    path-style: true
+    auto-create-bucket: true
+    presign-seconds: 3600
+  pack:
+    # 官网文档：https://pag.io/docs/install.html
+    # PAGConvertor 可执行文件。为空时只输出规整后的序列帧和 action.json，不生成 .pag
+    convertor: "${PAG_CONVERTOR:/Users/xiaobai/Tools/TAVPAGConvertor-mac/PAGConvertor}"
+    # 默认帧率。接口传了 fps 时以接口为准
+    default-fps: 25
+    # 默认播放时长（秒）。接口未传 fps 且该值 > 0 时，按 帧数/时长 反算帧率；例如 47 帧、目标 5 秒 → 约 9fps
+    # PAGConvertor 只支持帧率参数，没有单独的时长开关
+    default-duration-seconds: 5
+    # 单个动作转换超时（秒）
+    timeout-seconds: 300

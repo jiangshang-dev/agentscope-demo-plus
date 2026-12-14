@@ -1,0 +1,42 @@
+agentscope:
+  ai:
+    # 意图路由：规则优先；use-llm=true 时规则未命中再走小模型 JSON 分类
+    intent:
+      enabled: false
+      # 默认只做关键词路由，避免普通问答在正式回答前多等一次同步 LLM 分类；
+      # 确实需要语义分类时再改为 true。
+      use-llm: false
+      fallback-intent: chat
+      keywords:
+        web_12306:
+          - 查询车票
+          - 火车票
+          - 高铁票
+          - 飞机票
+        weather:
+          - 天气
+          - 气温
+          - 下雨
+          - 降雨
+          - 预报
+          - 湿度
+          - 刮风
+          - weather
+          - temperature
+        web_search:
+          - 搜索
+          - 搜一下
+          - 联网
+          - 上网查
+          - 最新消息
+          - 最新新闻
+          - 热点
+          - google
+          - 百度一下
+        material:
+          - 材料
+          - 材料名称
+          - 材料分类
+          - 推荐一下材料
+          - 某钢
+          - 20号钢
